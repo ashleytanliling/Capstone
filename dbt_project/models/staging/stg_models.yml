@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_job_postings
+    description: "Cleaned job postings"
+    columns:
+      - name: job_link
+        tests:
+          - unique
+          - not_null
+      - name: job_title
+        tests:
+          - not_null
+
+  - name: stg_job_skills
+    description: "Job skills dataset"
+    columns:
+      - name: job_link
+        tests:
+          - not_null
+      - name: job_skills
+        tests:
+          - not_null
+
+  - name: stg_job_summary
+    description: "Job description summaries"
+    columns:
+      - name: job_link
+        tests:
+          - not_null

@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: dim_job
+    description: "Dimension table containing unique job postings and their metadata"
+    columns:
+      - name: job_link
+        tests:
+          - unique
+          - not_null
+      - name: job_title
+        tests:
+          - not_null
+
+  - name: fact_job_skills
+    description: "Fact table mapping job postings to individual skills"
+    columns:
+      - name: job_link
+        tests:
+          - not_null
+      - name: skill_name
+        tests:
+          - not_null

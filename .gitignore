@@ -1,0 +1,20 @@
+# Raw data
+data/
+
+# Python env and caches
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# dbt profiles (do not commit credentials)
+profiles.yml
+
+# Local GCP service account key
+dsaicapstone-d85bf7e785d6.json
+
+# Logs
+*.log
+
+# Environment variables
+.env
