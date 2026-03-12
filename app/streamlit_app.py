@@ -12,6 +12,11 @@ from ml.resume_parser import ResumeParser
 from ml.gemini_advisor import GeminiAdvisor
 from ml.level_classifier import JobLevelClassifier
 
+# Set GCP Credentials
+GCP_KEY_PATH = os.path.join(ROOT_DIR, "dsaicapstone-d85bf7e785d6.json")
+if os.path.exists(GCP_KEY_PATH):
+    os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = GCP_KEY_PATH
+
 # Set page config
 st.set_page_config(page_title="AI Job Advisor", layout="wide")
 

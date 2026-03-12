@@ -8,7 +8,7 @@ class JobRecommender:
         # Load mart_job_vectors data from BigQuery for search
         client = bigquery.Client()
         query = """
-        SELECT job_link, job_title, search_text
+        SELECT job_link, job_title, company, search_text
         FROM `dsaicapstone.capstone_dataset.mart_job_vectors`
         LIMIT 1000
         """
@@ -31,6 +31,7 @@ class JobRecommender:
             results.append({
                 'job_title': job['job_title'],
                 'job_link': job['job_link'],
+                'company': job.get('company', 'N/A'),
                 'similarity_score': similarities[idx]
             })
         return results

@@ -14,6 +14,7 @@ skills as (
 select
     j.job_link,
     j.job_title,
+    j.company,
     concat(j.job_title, ' ', j.job_summary, ' ', coalesce(s.skill_list, '')) as search_text
 from jobs j
 left join skills s on j.job_link = s.job_link
